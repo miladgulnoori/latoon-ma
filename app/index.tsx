@@ -10,17 +10,19 @@ import { Image, type ImageStyle, View } from 'react-native';
 const LOGO = {
   light: require('@/assets/images/react-native-reusables-light.png'),
   dark: require('@/assets/images/react-native-reusables-dark.png'),
+  bg: require('@/assets/images/welcome.png'),
 };
 
 const SCREEN_OPTIONS = {
-  title: 'React Native Reusables',
+  // title: 'React Native Reusables',
+  title: '',
   headerTransparent: true,
-  headerRight: () => <ThemeToggle />,
+  // headerRight: () => <ThemeToggle />,
 };
 
 const IMAGE_STYLE: ImageStyle = {
-  height: 76,
-  width: 76,
+  height: 300,
+  width: 300,
 };
 
 export default function Screen() {
@@ -29,31 +31,22 @@ export default function Screen() {
   return (
     <>
       <Stack.Screen options={SCREEN_OPTIONS} />
-      <View className="flex-1 items-center justify-center gap-8 p-4">
-        <Image source={LOGO[colorScheme ?? 'light']} style={IMAGE_STYLE} resizeMode="contain" />
-        <View className="gap-2 p-4">
-          <Text className="ios:text-foreground font-mono text-sm text-muted-foreground">
-            1. Edit <Text variant="code">app/index.tsx</Text> to get started.
-          </Text>
-          <Text className="ios:text-foreground font-mono text-sm text-muted-foreground">
-            2. Save to see your changes instantly.
-          </Text>
+
+      <View className="flex-1 items-center justify-center gap-6 p-4">
+        <Image source={LOGO.bg} resizeMode="contain" className="w-10" style={IMAGE_STYLE} />
+        <View className="gap-4">
+          <Text className="text-center text-4xl font-semibold">Find What’s Lost</Text>
+          <Text className="text-center text-4xl font-semibold">Learn What’s Next</Text>
         </View>
-        <Link href="/(tabs)/home" asChild>
-          <Button className="">
-            <Text>Go to the Home Tab</Text>
-          </Button>
-        </Link>
-        <View className="flex-row gap-2">
-          <Link href="https://reactnativereusables.com" asChild>
-            <Button>
-              <Text>Browse the Docs</Text>
+        <View className="mt-20 gap-6">
+          <Link href="/(tabs)/home" asChild>
+            <Button className="rounded-full" variant={'secondary'} size={'lg'}>
+              <Text>Brows Exist Contents</Text>
             </Button>
           </Link>
-          <Link href="https://github.com/founded-labs/react-native-reusables" asChild>
-            <Button variant="ghost">
-              <Text>Star the Repo</Text>
-              <Icon as={StarIcon} />
+          <Link href="/(auth)/login" asChild>
+            <Button className="rounded-full bg-cyan-500" size={'lg'}>
+              <Text>Post Your Content</Text>
             </Button>
           </Link>
         </View>
