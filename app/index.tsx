@@ -39,6 +39,11 @@ export default function Screen() {
             2. Save to see your changes instantly.
           </Text>
         </View>
+        <Link href="/(tabs)/home" asChild>
+          <Button className="">
+            <Text>Go to the Home Tab</Text>
+          </Button>
+        </Link>
         <View className="flex-row gap-2">
           <Link href="https://reactnativereusables.com" asChild>
             <Button>
