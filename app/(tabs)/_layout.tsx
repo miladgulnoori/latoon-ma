@@ -12,6 +12,7 @@ import {
   User,
 } from 'lucide-react-native';
 import { Icon } from '@/components/ui/icon';
+import { THEME } from '@/lib/theme';
 
 export default function TabLayout() {
   return (
@@ -20,16 +21,10 @@ export default function TabLayout() {
       <Tabs
         screenOptions={{
           tabBarStyle: {
-            shadowColor: 'rgba(255, 255, 255, 0)',
-            borderTopWidth: 0,
             height: 55,
+            backgroundColor: THEME.dark.background,
           },
           headerShown: false,
-          headerStyle: {
-            shadowColor: 'rgba(255, 255, 255, 0)',
-            borderBottomWidth: 0,
-            boxShadow: 'none',
-          },
         }}>
         <Tabs.Screen
           name="home"

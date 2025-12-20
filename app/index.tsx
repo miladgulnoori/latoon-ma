@@ -14,10 +14,9 @@ const LOGO = {
 };
 
 const SCREEN_OPTIONS = {
-  // title: 'React Native Reusables',
-  title: '',
+  title: 'React Native Reusables',
   headerTransparent: true,
-  // headerRight: () => <ThemeToggle />,
+  headerRight: () => <ThemeToggle />,
 };
 
 const IMAGE_STYLE: ImageStyle = {
@@ -45,7 +44,7 @@ export default function Screen() {
             </Button>
           </Link>
           <Link href="/(auth)/login" asChild>
-            <Button className="rounded-full bg-cyan-500" size={'lg'}>
+            <Button className="rounded-full" size={'lg'}>
               <Text>Post Your Content</Text>
             </Button>
           </Link>
