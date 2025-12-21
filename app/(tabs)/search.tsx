@@ -3,7 +3,7 @@ import React from 'react';
 import { Text } from '@/components/ui/text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-const SearchTab = () => {
+const Search = () => {
   return (
     <SafeAreaView className="flex-1">
       <Text className="m-auto text-2xl">Search Screen</Text>
@@ -11,6 +11,6 @@ const SearchTab = () => {
   );
 };
 
-export default SearchTab;
+export default Search;
 
 const styles = StyleSheet.create({});

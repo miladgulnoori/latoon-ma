@@ -61,7 +61,7 @@ export function SignInForm() {
                 ref={passwordInputRef}
                 id="password"
                 placeholder="*********"
-                secureTextEntry={showPassword}
+                secureTextEntry={!showPassword}
                 returnKeyType="send"
                 className="h-12"
                 onSubmitEditing={onSubmit}

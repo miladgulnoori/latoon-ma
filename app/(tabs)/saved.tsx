@@ -2,7 +2,7 @@ import React from 'react';
 import { Text } from '@/components/ui/text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-const SavedTab = () => {
+const Saved = () => {
   return (
     <SafeAreaView className="flex-1">
       <Text className="m-auto text-2xl">Saved Items Screen</Text>
@@ -10,4 +10,4 @@ const SavedTab = () => {
   );
 };
 
-export default SavedTab;
+export default Saved;
