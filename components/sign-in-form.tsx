@@ -8,6 +8,7 @@ import { Text } from '@/components/ui/text';
 import { Eye, EyeClosed } from 'lucide-react-native';
 import React, { useRef, useState } from 'react';
 import { Pressable, type TextInput, View } from 'react-native';
+import { Icon } from './ui/icon';
 
 export function SignInForm() {
   const passwordInputRef = useRef<TextInput>(null);
@@ -36,6 +37,7 @@ export function SignInForm() {
                 placeholder="m@example.com"
                 keyboardType="email-address"
                 autoComplete="email"
+                className="h-12"
                 autoCapitalize="none"
                 onSubmitEditing={onEmailSubmitEditing}
                 returnKeyType="next"
@@ -48,7 +50,7 @@ export function SignInForm() {
                 <Button
                   variant="link"
                   size="sm"
-                  className="ml-auto h-4 px-1 py-0 web:h-fit sm:h-4"
+                  className="ml-auto h-4 px-1 py-0 sm:h-4"
                   onPress={() => {
                     // TODO: Navigate to forgot password screen
                   }}>
@@ -61,14 +63,15 @@ export function SignInForm() {
                 placeholder="*********"
                 secureTextEntry={showPassword}
                 returnKeyType="send"
+                className="h-12"
                 onSubmitEditing={onSubmit}
               />
               <Button
                 variant={'ghost'}
                 size={'icon'}
                 onPress={() => setShowPassword(!showPassword)}
-                className="absolute bottom-0 right-2">
-                <Text>{!showPassword ? <EyeClosed /> : <Eye />}</Text>
+                className="absolute bottom-1 right-2">
+                {!showPassword ? <Icon as={EyeClosed} /> : <Icon as={Eye} />}
               </Button>
             </View>
             <Button className="w-full" onPress={onSubmit}>

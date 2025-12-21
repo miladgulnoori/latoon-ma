@@ -1,14 +1,11 @@
 import { Text } from '@/components/ui/text';
 import { View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function Tab2() {
   return (
-    <View className="flex-1">
-      <Text role="heading" className="text-2xl font-bold">
-        Expo- Tab 2
-      </Text>
-      <View className="my-[30px] w-[80%] border-b" />
-      <Text className="p-4">Example below to use gluestack-ui components.</Text>
-    </View>
+    <SafeAreaView className="flex-1">
+      <Text className="m-auto text-2xl">Profile Screen</Text>
+    </SafeAreaView>
   );
 }

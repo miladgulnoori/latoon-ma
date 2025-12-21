@@ -1,28 +1,24 @@
-import React from 'react';
 import { Stack, Tabs } from 'expo-router';
+import React from 'react';
 
-import {
-  Bookmark,
-  Home,
-  MessageSquareText,
-  PlusCircle,
-  Save,
-  SaveAll,
-  Search,
-  User,
-} from 'lucide-react-native';
 import { Icon } from '@/components/ui/icon';
 import { THEME } from '@/lib/theme';
+import { Bookmark, Home, PlusCircle, Search, User } from 'lucide-react-native';
+import { useColorScheme } from 'nativewind';
 
 export default function TabLayout() {
+  const { colorScheme } = useColorScheme();
   return (
     <>
       <Stack.Screen options={{ headerShown: false }} />
       <Tabs
         screenOptions={{
           tabBarStyle: {
-            height: 55,
-            backgroundColor: THEME.dark.background,
+            height: 57,
+            boxShadow: 'none',
+            shadowColor: 'rgba(73, 23, 23, 0)',
+            backgroundColor:
+              colorScheme === 'dark' ? THEME.dark.background : THEME.light.background,
           },
           headerShown: false,
         }}>
