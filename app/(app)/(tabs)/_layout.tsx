@@ -1,13 +1,16 @@
-import { Stack, Tabs } from 'expo-router';
+import { Link, router, Stack, Tabs, useRouter } from 'expo-router';
 import React from 'react';
 
 import { Icon } from '@/components/ui/icon';
 import { THEME } from '@/lib/theme';
 import { Bookmark, Home, PlusCircle, Search, User } from 'lucide-react-native';
 import { useColorScheme } from 'nativewind';
+import { authClient } from '@/lib/auth-client';
 
 export default function TabLayout() {
   const { colorScheme } = useColorScheme();
+  const { data: session } = authClient.useSession();
+  const { navigate } = useRouter();
   return (
     <>
       <Stack.Screen options={{ headerShown: false }} />
@@ -45,6 +48,14 @@ export default function TabLayout() {
               <Icon as={PlusCircle} className="" color={color} size={30} />
             ),
           }}
+          listeners={{
+            tabPress: (e) => {
+              if (!session) {
+                e.preventDefault();
+                router.navigate('/auth-modal');
+              }
+            },
+          }}
         />
         <Tabs.Screen
           name="saved"
@@ -52,12 +63,28 @@ export default function TabLayout() {
             title: 'Saved',
             tabBarIcon: ({ color }) => <Icon as={Bookmark} color={color} size={25} />,
           }}
+          listeners={{
+            tabPress: (e) => {
+              if (!session) {
+                e.preventDefault();
+                router.navigate('/auth-modal');
+              }
+            },
+          }}
         />
         <Tabs.Screen
           name="profile"
           options={{
             title: 'profile',
             tabBarIcon: ({ color }) => <Icon as={User} color={color} size={25} />,
+          }}
+          listeners={{
+            tabPress: (e) => {
+              if (!session) {
+                e.preventDefault();
+                router.navigate('/auth-modal');
+              }
+            },
           }}
         />
       </Tabs>

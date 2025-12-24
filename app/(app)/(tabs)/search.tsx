@@ -1,6 +1,5 @@
-import { StyleSheet, View } from 'react-native';
-import React from 'react';
 import { Text } from '@/components/ui/text';
+import React from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 const Search = () => {
@@ -12,5 +11,3 @@ const Search = () => {
 };
 
 export default Search;
-
-const styles = StyleSheet.create({});

@@ -5,19 +5,21 @@ import { Text } from '@/components/ui/text';
 import { loginFormSchema } from '@/schemas/auth-schemas';
 import { loginFormType } from '@/types/auth-types';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Link } from 'expo-router';
-import { Chrome, Facebook } from 'lucide-react-native';
+import { Link, useRouter } from 'expo-router';
+import { Activity, Chrome, Facebook } from 'lucide-react-native';
 import React from 'react';
 import { useForm } from 'react-hook-form';
-import { View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 import FormField from './form-field';
 import ORSeparator from './or-separator';
 import { Icon } from './ui/icon';
+import { authClient } from '@/lib/auth-client';
 
 export function SignInForm() {
   const {
     control,
     handleSubmit,
+    reset,
     formState: { isSubmitting, errors },
   } = useForm<loginFormType>({
     resolver: zodResolver(loginFormSchema),
@@ -26,9 +28,14 @@ export function SignInForm() {
       password: '',
     },
   });
+  const { replace } = useRouter();
 
-  const onSubmit = (formData: loginFormType) => {
-    console.log(formData);
+  const handleLogin = async (formData: loginFormType) => {
+    await authClient.signIn.email(formData, {
+      onSuccess: () => replace('/home'),
+      onError: ({ error }) => console.log(error.message),
+    });
+    reset();
   };
 
   return (
@@ -41,6 +48,7 @@ export function SignInForm() {
           <FormField
             control={control}
             name={'email'}
+            editable={!isSubmitting}
             placeholder="m@example.com"
             keyboardType="email-address"
             autoComplete="email"
@@ -51,21 +59,24 @@ export function SignInForm() {
           />
           <FormField
             control={control}
+            editable={!isSubmitting}
             name={'password'}
             error={errors.password?.message}
             placeholder={'***********'}
             showPasswordIcon={true}
+            autoCapitalize="none"
             returnKeyType="next"
           />
         </View>
 
-        <Button className="h-12 w-full" onPress={handleSubmit(onSubmit)}>
+        <Button className="h-12 w-full" onPress={handleSubmit(handleLogin)} disabled={isSubmitting}>
+          {isSubmitting && <ActivityIndicator />}
           <Text>Continue</Text>
         </Button>
 
         <View className="flex flex-row items-center justify-center gap-2">
           <Text className="text-center text-sm">Don&apos;t have an account?</Text>
-          <Link href={'/signup-screen'}>
+          <Link href={'/create-account'}>
             <Text className="text-sm underline">Sign up</Text>
           </Link>
         </View>
