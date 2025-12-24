@@ -1,13 +1,11 @@
 import ORSeparator from '@/components/or-separator';
 import { SocialButton } from '@/components/social-button';
-import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
-import { Link, router, Stack } from 'expo-router';
+import { Link } from 'expo-router';
 import { Chrome, Facebook } from 'lucide-react-native';
 import React from 'react';
-import { Pressable, View, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { View } from 'react-native';
 
 const AuthModal = () => {
   return (
